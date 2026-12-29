@@ -40,8 +40,8 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path dist -Force
-          Copy-Item apps\egui-demo\target\release\*.exe dist\
-          Copy-Item apps\egui-demo\target\release\*.dll dist\ -ErrorAction SilentlyContinue
+          Copy-Item target\release\*.exe dist\
+          Copy-Item target\release\*.dll dist\ -ErrorAction SilentlyContinue
           Compress-Archive -Path dist\* -DestinationPath cameras-windows.zip
 
       - name: Upload artifact
