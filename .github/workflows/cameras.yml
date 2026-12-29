@@ -30,6 +30,12 @@ jobs:
       - name: Build release
         run: cargo build --release --bin egui-demo
 
+      - name: Show directory tree
+        shell: pwsh
+        run: |
+          Write-Host "=== Repository directory tree ==="
+          tree /F /A
+
       - name: Package portable zip
         shell: pwsh
         run: |
